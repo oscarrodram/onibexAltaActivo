@@ -1,0 +1,33 @@
+{
+	"data": [{
+			"Orden": "",
+			"AFEC": "",
+			"AFCuenta": " ",
+			"Subnumero":" ",
+			"Division": "",
+			"CeCo": "",
+			"Cantidad": 0,
+			"ClasAF": "",
+			"NomAF": "",
+			"Imp": 0.0,
+			"NumSer": " ",
+			"Modelo": " ",
+			"Unidades": "PZA",
+			"Proveedor": "",
+			"Pais": ""
+			}],
+	"sumCantidad": 0,
+	"sumImp": 0,
+	"ProcessType": "Alta",
+	"TypeRequest": "",
+	"TypeRequestText": "",
+	"Requester" : "",
+	"RequesterEmail" : "",
+	"RequesterFullName" : "",
+	"sociedad": "",
+	"societyCode": "",
+	"planta": "",
+	"plantCode": "",
+	"comments": "",
+	"attachUrl": ""
+}

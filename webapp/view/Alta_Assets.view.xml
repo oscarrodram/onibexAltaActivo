@@ -1,0 +1,191 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:unified="sap.ui.unified"
+		  xmlns:smartTable="sap.ui.comp.smarttable" xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" 
+		  controllerName="crown.altactivofijo.controller.Alta_Assets">
+	<App id="altaApp" busy="{View>/busy}">
+		<pages>
+			<uxap:ObjectPageLayout showHeaderContent="false" showFooter="true" useIconTabBar="false" subSectionLayout="TitleOnTop" id="pageAlta">
+			
+				<uxap:headerTitle>
+					<uxap:ObjectPageHeader objectTitle="{i18n>appTitle}" id="objectPageAltaTitle"/>
+				</uxap:headerTitle>
+				
+				<uxap:sections>
+					<uxap:ObjectPageSection title="{i18n>objectPageGeneralSectionAltaTitle}" titleUppercase="false" id="objectPageGeneralSectionAlta">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection id="objectPageGeneralSubSectionAlta">
+								
+								<uxap:blocks>
+									<layout:form.Form editable="true" class="sapUxAPObjectPageSubSectionAlignContent" width="auto" id="altaGeneralForm">
+										<layout:layout>
+											<layout:form.ColumnLayout labelCellsLarge="2" id="altaGeneralFormLayout"/>
+										</layout:layout>
+										<layout:formContainers>
+											<layout:form.FormContainer id="altaGeneralSapData">
+												<layout:formElements>
+													<layout:form.FormElement label="{i18n>SociedadLabel}" id="altaFormElementSociedad">
+														<layout:fields>
+															<ComboBox value="{path: 'Alta>/sociedad', type: 'sap.ui.model.odata.type.String'}"
+																		selectedKey="{path: 'Alta>/societyCode', type: 'sap.ui.model.odata.type.String', constraints: { maxLength: 4, nullable:false }}"  required="true"
+																		filterSecondaryValues="true" showSecondaryValues="false" change=".onUpdateField" name="Sociedad" id="altaSociedad">
+																
+															</ComboBox>	
+														</layout:fields>
+													</layout:form.FormElement>
+													<layout:form.FormElement label="{i18n>PlantaLabel}" id="altaFormElementPlanta">
+														<layout:fields>
+															<ComboBox value="{path: 'Alta>/planta', type: 'sap.ui.model.odata.type.String'}"
+																	  selectedKey="{path: 'Alta>/plantCode', type: 'sap.ui.model.odata.type.String', constraints: { maxLength: 4, nullable:false }}"  required="true"
+																		filterSecondaryValues="true"  showSecondaryValues="false" change=".onUpdateField" name="Planta" id="altaPlanta">
+																
+															</ComboBox>	
+														</layout:fields>
+													</layout:form.FormElement>
+												</layout:formElements>
+											</layout:form.FormContainer>
+											<layout:form.FormContainer id="altaGeneralBTPData">
+												<layout:formElements>
+													<layout:form.FormElement label="{i18n>TypeRequestLabel}" id="altaFormElementTypeRequest">
+														<layout:fields>
+															<ComboBox value="{path: 'Alta>/TypeRequestText', type: 'sap.ui.model.odata.type.String'}"
+																		selectedKey="{path: 'Alta>/TypeRequest', type: 'sap.ui.model.odata.type.String', constraints: { maxLength: 2, nullable:false }}" 
+																		items="{path: '/RequestTypeSet', model: 'AssetsCatalogs', templateShareable: false, filters: [{path: 'ProcessType', operator: 'EQ', value1: 'Alta'}]}" required="true"
+																		change=".onUpdateField" name="TypeRequest" id="altaTypeRequest">
+																<items>
+																	<core:Item key="{AssetsCatalogs>RequestCode}" text="{AssetsCatalogs>Description}" id="TypeRequestItems" />
+																</items>	
+															</ComboBox>	
+														</layout:fields>
+													</layout:form.FormElement>
+													<layout:form.FormElement label="{i18n>RequesterLabel}" id="altaFormElementRequester">
+														<layout:fields>
+															<ComboBox value="{Alta>/RequesterFullName}" 
+																		selectedKey="{Alta>/Requester}" items="{path: '/ApplicantSet', model: 'AssetsCatalogs', templateShareable: false}" required="true"
+																		change=".onUpdateField" name="Requester" editable="false" id="altaRequester">
+																<items>
+																	<core:Item key="{AssetsCatalogs>UserId}" text="{AssetsCatalogs>Name.firstName} {AssetsCatalogs>Name.lastName} ({AssetsCatalogs>UserId})" id="RequesterItems" />
+																</items>	
+															</ComboBox>	
+														</layout:fields>
+													</layout:form.FormElement>
+												</layout:formElements>	
+											</layout:form.FormContainer>
+											
+										</layout:formContainers>
+									</layout:form.Form>
+								</uxap:blocks>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+					<uxap:ObjectPageSection title="{i18n>objectPageCommentsSectionAltaTitle}" titleUppercase="false" id="objectPageCommentsSectionAlta">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection id="objectPageCommentSubSectionAlta">
+								<uxap:blocks>
+									<VBox id="objectPageCommentSubSectionAltaVBox">
+										<Label required="true" id="objectPageCommentSubSectionAltaLab"/>	
+										<TextArea width="100%" rows="4" maxLength="255" id="altaComments" required="true" valueLiveUpdate="true" change=".onUpdateField"
+													value="{path: 'Alta>/comments', type: 'sap.ui.model.odata.type.String', constraints: {maxLength: 254, nullable: false}}"/>
+									</VBox>			
+								</uxap:blocks>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+					<uxap:ObjectPageSection title="{i18n>objectPageAttachmentsSectionAltaTitle}" titleUppercase="false" id="objectPageAttachmentsSectionAlta">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection id="objectPageAttachmentsSubSectionAlta">
+								<uxap:blocks>
+									<VBox id="objectPageAttachmentsSubSectionAltaVBox">
+										<Label required="true" id="objectPageAttachmentsSubSectionAltaLab"/>
+										<Input value="{path: 'Alta>/attachUrl', type: 'sap.ui.model.type.String', constraints: { maxLength: 2046 } }" 
+										required="true" valueLiveUpdate="true" change=".onUpdateField" name="attachUrl" type="Url"
+										placeholder="{i18n>altaAttachmentsPlaceHold}" width="60%" maxLength="2048" id="altaAttachements"/>
+									</VBox>
+								</uxap:blocks>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+					<uxap:ObjectPageSection title="{i18n>objectPageAssetsSectionAltaTitle}" titleUppercase="false" id="objectPageAssetsSectionAlta">
+						<uxap:subSections>
+							<uxap:ObjectPageSubSection id="objectPageAssetsSubSectionAlta" visible="{View>/enableTable}">
+								
+								<uxap:blocks>
+									<smartTable:SmartTable id="SmartTable" tableType="ResponsiveTable" useExportToExcel="false"  showRowCount="false"
+															enableAutoBinding="true" customData:p13nDialogSettings='{filter:{visible:false}}'>
+										<Table noDataText="{i18n>noDataAltaTable}" alternateRowColors="true" mode="Delete" delete=".onRemoveRow" autoPopinMode="true" popinLayout="GridSmall" 
+												visible="{View>/enableTable}" id="altaTable">
+										<headerToolbar>
+											<OverflowToolbar id="altaHeaderOverFlowBar">
+												
+												<Title id="altaTableHeaderTitle"/>
+												<unified:FileUploader change=".onFileUpload" buttonOnly="true" buttonText="_" iconOnly="true" sameFilenameAllowed="true" fileType="xlsx,xls" 
+																		enabled="true" width="0px" id="altaTableFileUploader" />
+												<ToolbarSpacer id="altaTableToolbarSpacer0" />
+												
+												<MenuButton icon="sap-icon://add" text="{i18n>altaTableButAddRowToolTip}" tooltip="{i18n>altaTableButAddRowToolTip}" type="Ghost" id="altaTableButMenuAddRow" >
+													<menu>
+														<Menu id="altaTableMenuAddRow">
+															<items>
+																	<MenuItem icon="sap-icon://add" text="{i18n>altaTableButAddRowText}" tooltip="{i18n>altaTableButAddRowText}" press="._AddRow(1)" id="altaTableButAdd1Row"/>
+																	<MenuItem icon="sap-icon://add" text="{parts: ['i18n>altaTableButAddRowsText', 'i18n>altaTable5RowsText'], formatter: 'jQuery.sap.formatMessage'}" 
+																				tooltip="{parts: ['i18n>altaTableButAddRowsText', 'i18n>altaTable5RowsText'], formatter: 'jQuery.sap.formatMessage'}" press="._AddRow(5)" id="altaTableButAdd5Row"/>
+																	<MenuItem icon="sap-icon://add" text="{parts: ['i18n>altaTableButAddRowsText', 'i18n>altaTable10RowsText'], formatter: 'jQuery.sap.formatMessage'}"  
+																				tooltip="{parts: ['i18n>altaTableButAddRowsText', 'i18n>altaTable10RowsText'], formatter: 'jQuery.sap.formatMessage'}" press="._AddRow(10)" id="altaTableButAdd10Row"/>
+																	<MenuItem icon="sap-icon://add" text="{parts: ['i18n>altaTableButAddRowsText', 'i18n>altaTable20RowsText'], formatter: 'jQuery.sap.formatMessage'}"  
+																				tooltip="{parts: ['i18n>altaTableButAddRowsText', 'i18n>altaTable20RowsText'], formatter: 'jQuery.sap.formatMessage'}" press="._AddRow(20)" id="altaTableButAdd20Row"/>
+																
+															</items>
+															
+														</Menu>	
+													</menu>
+												</MenuButton>	
+												<MenuButton text="{i18n>altaTableButImportExportText}" tooltip="{i18n>altaTableButImportExportText}" icon="sap-icon://excel-attachment" id="altaTableButImpExport"
+														type="Ghost" >
+													<menu>
+														<Menu id="altaTableButMenuImpExport">
+															<!--<MenuItem icon="sap-icon://excel-attachment" text="{i18n>altaTableButImportToolTip}" tooltip="{i18n>altaTableButImportToolTip}" -->
+															<!--			id="altaTableButImportMenu" >-->
+															<!--	<items>-->
+																
+																	
+															<!--	</items>-->
+															<!--</MenuItem>-->
+															<MenuItem icon="sap-icon://excel-attachment" text="{i18n>altaTableButImportToolTip}" tooltip="{i18n>altaTableButImportToolTip}" press=".onImportAltaTable"  
+																	id="altaTableButImport" />
+															<MenuItem icon="sap-icon://excel-attachment" text="{i18n>altaTableButExportToolTip}" tooltip="{i18n>altaTableButExportToolTip}" press=".onExportAltaTable('Data')"  
+																		id="altaTableButExport" />
+															<MenuItem icon="sap-icon://excel-attachment" text="{i18n>altaTableButExpTemplText}" tooltip="{i18n>altaTableButExpTemplText}" press=".onExportAltaTable('Template')"  
+																		id="altaTableButExpTemplate" />
+														</Menu>
+													</menu>
+												</MenuButton>
+												<Button icon="sap-icon://delete" tooltip="{i18n>deleteAllRows}" text="{i18n>deleteAllRows}" press=".onRemoveAllRows" type="Reject" id="altaTableButDownRow" />
+											</OverflowToolbar>
+										</headerToolbar>
+										
+										<dragDropConfig>
+											<core:dnd.DragDropInfo id="altaTabledragDropInfo" sourceAggregation="items" targetAggregation="items" dropPosition="Between" drop=".onDropRow"/>
+										</dragDropConfig>
+									</Table>
+									</smartTable:SmartTable>	
+								</uxap:blocks>
+							</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+					</uxap:ObjectPageSection>
+				</uxap:sections>
+			
+				<uxap:footer>
+					<OverflowToolbar id="altaFooterOverFlowBar" visible="{View>/enableFooter}">
+						<ToolbarSpacer id="altaTableToolbarSpacer1" />
+						<Button text="{i18n>altaButValidateTaskTxt}" tooltip="{i18n>altaButValidateTaskTxt}" press=".onValidateTask" enabled="{View>/enableValidate}" type="Emphasized" id="altaButValidateTask"/>
+						<Button text="{i18n>altaButCreateTaskTxt}" tooltip="{i18n>altaButCreateTaskTxt}" press=".crear_instancia_wf" enabled="{= ${View>/enableCreate} &amp;&amp; ${View>/alreadyValidate}}" type="Accept" 
+									id="altaButCreateTask"/>
+					</OverflowToolbar>
+				
+				</uxap:footer>
+		
+				<uxap:dependents>
+					<core:Fragment fragmentName="crown.altactivofijo.view.fragments.ValueHelp" type="XML" ></core:Fragment>
+				</uxap:dependents>
+			</uxap:ObjectPageLayout>
+		</pages>
+	</App>
+</mvc:View>

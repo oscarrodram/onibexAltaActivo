@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0" xmlns:sap="http://www.sap.com/Protocols/SAPData"
+	xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer">
+	<edmx:DataServices m:DataServiceVersion="1.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+		<Schema Namespace="ZFI_GW_API_AF_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" sap:schema-version="1" xml:lang="en">
+			<EntityType Name="APILog" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="Wf_Instance_ID"></PropertyRef>
+				</Key>
+				<Property Name="Aprobador8" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Aprobador7" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Aprobador6" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Hora_Mod" Type="Edm.Time" Nullable="true" Precision="0" sap:filterable="false" sap:label="Time"></Property>
+				<Property Name="Fecha_Mod" Type="Edm.DateTime" Nullable="true" Precision="0" sap:filterable="false" sap:display-format="Date"
+					sap:label="Date"></Property>
+				<Property Name="Aprobador5" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Aprobador4" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Aprobador3" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Aprobador2" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Nom_Solicitante" Type="Edm.String" Nullable="true" MaxLength="100" sap:updatable="false"></Property>
+				<Property Name="Wf_Instance_ID" Type="Edm.String" Nullable="false" MaxLength="36"></Property>
+				<Property Name="Proceso" Type="Edm.String" Nullable="true" MaxLength="30" sap:updatable="false"></Property>
+				<Property Name="Aprobador1" Type="Edm.String" Nullable="true" MaxLength="100" sap:filterable="false"></Property>
+				<Property Name="Tipo_Solicitud" Type="Edm.String" Nullable="true" MaxLength="30" sap:updatable="false"></Property>
+				<Property Name="Planta" Type="Edm.String" Nullable="true" MaxLength="30" sap:updatable="false"></Property>
+				<Property Name="Sociedad" Type="Edm.String" Nullable="true" MaxLength="30" sap:updatable="false"></Property>
+				<Property Name="Nivel_Actual" Type="Edm.String" Nullable="true" MaxLength="30"></Property>
+				<Property Name="Solicitante" Type="Edm.String" Nullable="true" MaxLength="7" sap:updatable="false"></Property>
+				<Property Name="Fe_Ini" Type="Edm.DateTime" Nullable="true" Precision="0" sap:updatable="false" sap:display-format="Date"
+					sap:label="Start Date"></Property>
+				<Property Name="Fe_Fin" Type="Edm.DateTime" Nullable="true" Precision="0" sap:display-format="Date" sap:label="End Date"></Property>
+				<Property Name="Estatus" Type="Edm.String" Nullable="true" MaxLength="30"></Property>
+			</EntityType>
+			<EntityType Name="H_APIAFAlta" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="IProceso"></PropertyRef>
+					<PropertyRef Name="ICompcode"></PropertyRef>
+					<PropertyRef Name="ITipoSolicitud"></PropertyRef>
+				</Key>
+				<Property Name="IProceso" Type="Edm.String" Nullable="false" MaxLength="30" sap:sortable="false" sap:filterable="false"></Property>
+				<Property Name="ICompcode" Type="Edm.String" Nullable="false" MaxLength="4" sap:sortable="false" sap:filterable="false"
+					sap:label="Company Code"></Property>
+				<Property Name="ITest" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Indicator"></Property>
+				<Property Name="EAfFlag" Type="Edm.String" Nullable="true" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Indicator"></Property>
+				<Property Name="ITipoSolicitud" Type="Edm.String" Nullable="false" MaxLength="30" sap:sortable="false" sap:filterable="false"></Property>
+				<NavigationProperty Name="Assets" Relationship="ZFI_GW_API_AF_SRV.HAFtoAF" FromRole="FromRole_HAFtoAF" ToRole="ToRole_HAFtoAF"></NavigationProperty>
+			</EntityType>
+			<EntityType Name="APIAFAlta" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="AFCuenta"></PropertyRef>
+				</Key>
+				<Property Name="AFCuenta" Type="Edm.String" Nullable="false" MaxLength="12" sap:sortable="false" sap:label="Asset"></Property>
+				<Property Name="societyCode" Type="Edm.String" Nullable="true" MaxLength="4" sap:sortable="false" sap:label="Company Code"></Property>
+				<Property Name="Division" Type="Edm.String" Nullable="true" MaxLength="4" sap:sortable="false" sap:label="Business Area"></Property>
+				<Property Name="CeCo" Type="Edm.String" Nullable="true" MaxLength="10" sap:sortable="false" sap:label="Cost Center"></Property>
+				<Property Name="ClasAF" Type="Edm.String" Nullable="true" MaxLength="8" sap:sortable="false" sap:label="Asset class"></Property>
+				<Property Name="Wfid" Type="Edm.String" Nullable="true" MaxLength="50" sap:sortable="false" sap:label="Asset main no. text"></Property>
+				<Property Name="NomAF" Type="Edm.String" Nullable="true" MaxLength="50" sap:sortable="false" sap:label="Description"></Property>
+				<Property Name="Modelo" Type="Edm.String" Nullable="true" MaxLength="50" sap:sortable="false" sap:filterable="false"
+					sap:label="Description 2"></Property>
+				<Property Name="NumSer" Type="Edm.String" Nullable="true" MaxLength="18" sap:sortable="false" sap:filterable="false"
+					sap:label="Serial number"></Property>
+				<Property Name="Orden" Type="Edm.String" Nullable="true" MaxLength="25" sap:sortable="false" sap:label="Inventory no."></Property>
+				<Property Name="Unidades" Type="Edm.String" Nullable="true" MaxLength="3" sap:sortable="false" sap:filterable="false"
+					sap:semantics="unit-of-measure" sap:label="Base Unit"></Property>
+				<Property Name="Cantidad" Type="Edm.Decimal" Nullable="true" Precision="13" Scale="3" sap:sortable="false" sap:filterable="false"
+					sap:label="Quantity"></Property>
+				<Property Name="Proveedor" Type="Edm.String" Nullable="true" MaxLength="30" sap:sortable="false" sap:label="Manufacturer"></Property>
+				<Property Name="Pais" Type="Edm.String" Nullable="true" MaxLength="3" sap:sortable="false" sap:label="Country of orig"></Property>
+				<Property Name="AFEC" Type="Edm.String" Nullable="true" MaxLength="12" sap:sortable="false" sap:label="Original asset"></Property>
+				<Property Name="Nuevo" Type="Edm.String" Nullable="true" MaxLength="1" sap:sortable="false"></Property>
+				<Property Name="Imp" Type="Edm.Decimal" Nullable="true" Precision="13" Scale="2" sap:sortable="false" sap:label="Cum. acquis. value"></Property>
+				<Property Name="Usado" Type="Edm.String" Nullable="true" MaxLength="1" sap:sortable="false" sap:label="Second-hand"></Property>
+				<Property Name="Mensaje" Type="Edm.String" Nullable="true" MaxLength="512" sap:sortable="false" sap:filterable="false" sap:label="Message"></Property>
+				<Property Name="iTest" Type="Edm.String" Nullable="true" MaxLength="1" sap:sortable="false" sap:filterable="false" sap:label="Indicator"></Property>
+				<Property Name="Documento" Type="Edm.String" Nullable="true" MaxLength="10" sap:sortable="false"></Property>
+				<Property Name="PrecioVenta" Type="Edm.Decimal" Nullable="true" Precision="13" Scale="2" sap:sortable="false"></Property>
+				<Property Name="CeCoDest" Type="Edm.String" Nullable="true" MaxLength="10" sap:sortable="false"></Property>
+				<Property Name="Subnumero" Type="Edm.String" Nullable="true" MaxLength="4" sap:sortable="false"></Property>
+			</EntityType>
+			<Association Name="HAFtoAF" sap:content-version="1">
+				<End Type="ZFI_GW_API_AF_SRV.H_APIAFAlta" Multiplicity="1" Role="FromRole_HAFtoAF"></End>
+				<End Type="ZFI_GW_API_AF_SRV.APIAFAlta" Multiplicity="*" Role="ToRole_HAFtoAF"></End>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_HAFtoAF">
+						<PropertyRef Name="ITipoSolicitud"></PropertyRef>
+						<PropertyRef Name="IProceso"></PropertyRef>
+						<PropertyRef Name="ICompcode"></PropertyRef>
+					</Principal>
+					<Dependent Role="ToRole_HAFtoAF">
+						<PropertyRef Name="societyCode"></PropertyRef>
+						<PropertyRef Name="societyCode"></PropertyRef>
+						<PropertyRef Name="societyCode"></PropertyRef>
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="ZFI_GW_API_AF_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+				<EntitySet Name="APILogSet" EntityType="ZFI_GW_API_AF_SRV.APILog" sap:content-version="1" sap:addressable="false" sap:requires-filter="true"></EntitySet>
+				<EntitySet Name="H_APIAFAltaSet" EntityType="ZFI_GW_API_AF_SRV.H_APIAFAlta" sap:content-version="1" sap:pageable="false"
+					sap:addressable="false"></EntitySet>
+				<EntitySet Name="APIAFAltaSet" EntityType="ZFI_GW_API_AF_SRV.APIAFAlta" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+				<AssociationSet Name="HAFtoAFSet" Association="ZFI_GW_API_AF_SRV.HAFtoAF" deletable="false" creatable="false" updatable="false">
+					<End EntitySet="H_APIAFAltaSet" Role="FromRole_HAFtoAF"></End>
+					<End EntitySet="APIAFAltaSet" Role="ToRole_HAFtoAF"></End>
+				</AssociationSet>
+			</EntityContainer>
+			<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self"
+				href="https://gwaas-vogs1gkfix.us3.hana.ondemand.com:443/odata/SAP/ZFI_GW_API_AF_SRV;v=1/$metadata"></atom:link>
+			<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version"
+				href="https://gwaas-vogs1gkfix.us3.hana.ondemand.com:443/odata/SAP/ZFI_GW_API_AF_SRV;v=1/$metadata"></atom:link>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

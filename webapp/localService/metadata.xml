@@ -1,0 +1,190 @@
+<?xml version="1.0" ?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0" xmlns:sap="http://www.sap.com/Protocols/SAPData"
+	xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer">
+	<edmx:DataServices m:DataServiceVersion="1.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+		<Schema Namespace="ZFI_GW_API_CATALOGO_AF_SRV" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" sap:schema-version="1" xml:lang="en">
+			<EntityType Name="Asset" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="IAsset"></PropertyRef>
+				</Key>
+				<Property Name="Afabe" Type="Edm.String" Nullable="false" MaxLength="2" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Deprec. area"></Property>
+				<Property Name="Subnum" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Subnumber"></Property>
+				<Property Name="SocietyCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:label="Company Code"></Property>
+				<Property Name="IAsset" Type="Edm.String" Nullable="false" MaxLength="12" sap:sortable="false" sap:label="Activo Fijo"></Property>
+				<Property Name="ClaseAF" Type="Edm.String" Nullable="false" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Asset Class"></Property>
+				<Property Name="Anlar" Type="Edm.String" Nullable="false" MaxLength="5" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Asset type"></Property>
+				<Property Name="Creator" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Created by"></Property>
+				<Property Name="Modifier" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Changed by"></Property>
+				<Property Name="Vendor" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Vendor"></Property>
+				<Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Ctry of origin"></Property>
+				<Property Name="Liefe" Type="Edm.String" Nullable="false" MaxLength="30" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Supplier name"></Property>
+				<Property Name="Meins" Type="Edm.String" Nullable="false" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:semantics="unit-of-measure" sap:label="Base Unit"></Property>
+				<Property Name="Menge" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Quantity"></Property>
+				<Property Name="NombreAF" Type="Edm.String" Nullable="false" MaxLength="50" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Description"></Property>
+				<Property Name="Modelo" Type="Edm.String" Nullable="false" MaxLength="50" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Description (2)"></Property>
+				<Property Name="CenCos" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Cost Center"></Property>
+				<Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Business Area"></Property>
+				<Property Name="Aibn1" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Original asset"></Property>
+				<Property Name="Urjhr" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Org.acquisition year"></Property>
+				<Property Name="Importe" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Original value"></Property>
+				<Property Name="NumSerie" Type="Edm.String" Nullable="false" MaxLength="18" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Serial number"></Property>
+				<Property Name="FechaCap" Type="Edm.DateTime" Nullable="false" Precision="7" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false"></Property>
+			</EntityType>
+			<EntityType Name="Vendor" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="CompCode"></PropertyRef>
+					<PropertyRef Name="Lifnr"></PropertyRef>
+				</Key>
+				<Property Name="CompCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Company Code"></Property>
+				<Property Name="Lifnr" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Vendor"></Property>
+				<Property Name="Name1" Type="Edm.String" Nullable="false" MaxLength="35" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Name"></Property>
+				<Property Name="Land1" Type="Edm.String" Nullable="false" MaxLength="35" sap:creatable="false" sap:updatable="false" sap:filterable="false"
+					sap:label="City"></Property>
+			</EntityType>
+			<EntityType Name="CostCenter" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="Kostl"></PropertyRef>
+					<PropertyRef Name="Bukrs"></PropertyRef>
+					<PropertyRef Name="Gsber"></PropertyRef>
+				</Key>
+				<Property Name="Bkzks" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Actual secondary costs"></Property>
+				<Property Name="Regio" Type="Edm.String" Nullable="false" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Region"></Property>
+				<Property Name="Ort01" Type="Edm.String" Nullable="false" MaxLength="35" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="City"></Property>
+				<Property Name="Kokrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="CO Area"></Property>
+				<Property Name="Land1" Type="Edm.String" Nullable="false" MaxLength="3" sap:creatable="false" sap:updatable="false" sap:filterable="false"
+					sap:label="Pais"></Property>
+				<Property Name="Kostl" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Centro de Coste"></Property>
+				<Property Name="Bkzkp" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Lock Act.PCosts"></Property>
+				<Property Name="Pkzkp" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Plan pri. costs"></Property>
+				<Property Name="Bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sociedad"></Property>
+				<Property Name="Gsber" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Division"></Property>
+				<Property Name="Kvewe" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Usage"></Property>
+				<Property Name="Kosar" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="CCtr Category"></Property>
+				<Property Name="Verak" Type="Edm.String" Nullable="false" MaxLength="20" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Person Resp."></Property>
+				<Property Name="Waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:semantics="currency-code" sap:label="Currency"></Property>
+				<Property Name="Prctr" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Profit Center"></Property>
+				<Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:filterable="false"
+					sap:label="Planta"></Property>
+				<Property Name="Nkost" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Subseq.CCtr"></Property>
+				<Property Name="Bkzer" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Lock act. rev."></Property>
+				<Property Name="Bkzob" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Commitment"></Property>
+				<Property Name="Pkzks" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Plan secondary"></Property>
+				<Property Name="Pkzer" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Plan revenues"></Property>
+				<Property Name="Mgefl" Type="Edm.String" Nullable="false" MaxLength="1" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Record Quantity"></Property>
+				<Property Name="Abtei" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Department"></Property>
+			</EntityType>
+			<EntityType Name="Pep" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="CompCode"></PropertyRef>
+					<PropertyRef Name="WbsElem"></PropertyRef>
+					<PropertyRef Name="Plant"></PropertyRef>
+				</Key>
+				<Property Name="CompCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:sortable="false" sap:filterable="false"
+					sap:label="Company code"></Property>
+				<Property Name="WbsIntnr" Type="Edm.String" Nullable="false" MaxLength="24" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="WBS Element"></Property>
+				<Property Name="WbsDescr" Type="Edm.String" Nullable="false" MaxLength="40" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Description"></Property>
+				<Property Name="WbsElem" Type="Edm.String" Nullable="false" MaxLength="24" sap:sortable="false" sap:filterable="false"
+					sap:label="WBS Element"></Property>
+				<Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:sortable="false" sap:filterable="false" sap:label="Plant"></Property>
+				<Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:semantics="currency-code" sap:label="Currency"></Property>
+			</EntityType>
+			<EntityType Name="ClassAF" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="IBukrs"></PropertyRef>
+					<PropertyRef Name="Anlkl"></PropertyRef>
+				</Key>
+				<Property Name="IBukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:sortable="false" sap:label="Company Code"></Property>
+				<Property Name="Anlkl" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Asset Class"></Property>
+				<Property Name="Txk50" Type="Edm.String" Nullable="false" MaxLength="50" sap:creatable="false" sap:updatable="false" sap:filterable="false"
+					sap:label="Description"></Property>
+			</EntityType>
+			<EntityType Name="Afec" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="Anln1"></PropertyRef>
+				</Key>
+				<Property Name="Anln1" Type="Edm.String" Nullable="false" MaxLength="12" sap:sortable="false" sap:label="Asset"></Property>
+				<Property Name="Bukrs" Type="Edm.String" Nullable="true" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:label="Company Code"></Property>
+				<Property Name="Anlkl" Type="Edm.String" Nullable="true" MaxLength="8" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:label="Asset Class"></Property>
+				<Property Name="Ktansw" Type="Edm.String" Nullable="true" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:label="Bal.sh.acct APC"></Property>
+				<Property Name="Available" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Cum.acquis.val."></Property>
+			</EntityType>
+			<EntityType Name="Orden" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="Order"></PropertyRef>
+				</Key>
+				<Property Name="Order" Type="Edm.String" Nullable="false" MaxLength="12" sap:sortable="false" sap:filterable="false" sap:label="Order"></Property>
+				<Property Name="OrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Order Type"></Property>
+				<Property Name="RespCostCenter" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false"
+					sap:sortable="false" sap:filterable="false" sap:label="Resp. cost cntr"></Property>
+			</EntityType>
+			<EntityContainer Name="ZFI_GW_API_CATALOGO_AF_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+				<EntitySet Name="AssetSet" EntityType="ZFI_GW_API_CATALOGO_AF_SRV.Asset" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+				<EntitySet Name="Vendor" EntityType="ZFI_GW_API_CATALOGO_AF_SRV.Vendor" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+				<EntitySet Name="CostCenter" EntityType="ZFI_GW_API_CATALOGO_AF_SRV.CostCenter" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+				<EntitySet Name="PepSet" EntityType="ZFI_GW_API_CATALOGO_AF_SRV.Pep" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+				<EntitySet Name="ClassAFSet" EntityType="ZFI_GW_API_CATALOGO_AF_SRV.ClassAF" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+				<EntitySet Name="AfecSet" EntityType="ZFI_GW_API_CATALOGO_AF_SRV.Afec" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+				<EntitySet Name="OrdenSet" EntityType="ZFI_GW_API_CATALOGO_AF_SRV.Orden" sap:content-version="1" sap:addressable="false"
+					sap:requires-filter="true"></EntitySet>
+			</EntityContainer>
+			<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self"
+				href="https://gwaas-vogs1gkfix.us3.hana.ondemand.com:443/odata/SAP/ZFI_GW_API_CATALOGO_AF_SRV;v=1/$metadata"></atom:link>
+			<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version"
+				href="https://gwaas-vogs1gkfix.us3.hana.ondemand.com:443/odata/SAP/ZFI_GW_API_CATALOGO_AF_SRV;v=1/$metadata"></atom:link>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

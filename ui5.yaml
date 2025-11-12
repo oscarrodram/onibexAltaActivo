@@ -1,0 +1,51 @@
+specVersion: "3.1"
+metadata:
+  name: crown.altactivofijo
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - path: /sap
+            url: https://spa-api-gateway-bpi-us-prod.cfapps.us21.hana.ondemand.com
+            destination: bpmworkflowruntime
+          - path: /bpmworkflowruntime
+            destination: bpmworkflowruntime
+            url: https://spa-api-gateway-bpi-us-prod.cfapps.us21.hana.ondemand.com
+            pathPrefix: /
+          - path: /dataqas/services/wfassets.xsodata
+            destination: API_DATAQAS
+            url: ""
+            pathPrefix: /
+          - path: /dataqas/services/service.xsodata
+            destination: API_DATAQAS_2
+            url: ""
+            pathPrefix: /
+          - path: /odata/SAP/ZSD_GW_API_CATALOGO_SRV;v=1/
+            destination: apicatalogo
+            url: ""
+            pathPrefix: /
+          - path: /GWaaS
+            destination: GWaaS
+            url: ""
+            pathPrefix: /
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+          version: 1.96.10
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: crown.altactivofijo
+        ui5Theme: sap_fiori_3

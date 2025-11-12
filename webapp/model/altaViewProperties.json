@@ -1,0 +1,9 @@
+{
+	"enableCreate": false,
+	"enableValidate": false,
+	"alreadyValidate": false,
+	"enableTable": false,
+	"enableFooter": false,
+	"msgColumnVisible": false,
+	"busy": false 
+}

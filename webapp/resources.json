@@ -1,0 +1,152 @@
+{
+    "resources": [
+        {
+            "name": "manifest-bundle.zip"
+        },
+        {
+            "name": "Component.js"
+        },
+        {
+            "name": "model/altaViewProperties.json"
+        },
+        {
+            "name": "model/altaVHColumns.json"
+        },
+        {
+            "name": "manifest.json"
+        },
+        {
+            "name": "view/fragments/Depuration/Alta_Depuration_Asset_Table.js"
+        },
+        {
+            "name": "view/fragments/Complements/Alta_Complements_Asset_Table.js"
+        },
+        {
+            "name": "view/fragments/Addings/Alta_Addings_Asset_Table.js"
+        },
+        {
+            "name": "model/models.js"
+        },
+        {
+            "name": "libs/xlsx.full.min.js"
+        },
+        {
+            "name": "controller/Alta_Assets.controller.js"
+        },
+        {
+            "name": "serviceBinding.js"
+        },
+        {
+            "name": "model/altactfijo.json"
+        },
+        {
+            "name": "i18n/i18n.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "Component-preload.js",
+            "merged": true
+        },
+        {
+            "name": "Component-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/fragments/Complements/Alta_Complements_Asset_Table-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/fragments/Addings/Alta_Addings_Asset_Table-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "model/models-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "libs/xlsx.full.min-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/Alta_Assets-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "serviceBinding-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/fragments/Depuration/Alta_Depuration_Asset_Table-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "../../sap-ui-version.json"
+        },
+        {
+            "name": "neo-app.json"
+        },
+        {
+            "name": "di.code-validation.core_issues.json"
+        },
+        {
+            "name": "view/fragments/ValueHelp/VHClsAF.fragment.xml"
+        },
+        {
+            "name": "view/fragments/ValueHelp/VHCeCo.fragment.xml"
+        },
+        {
+            "name": "view/fragments/ValueHelp/VHAFEC.fragment.xml"
+        },
+        {
+            "name": "view/fragments/ValueHelp/VHAFCuenta.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Principal/Alta_Principal_Asset_Table_items.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Principal/Alta_Principal_Asset_Table_columns.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Depuration/Alta_Depuration_Asset_Table_items.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Depuration/Alta_Depuration_Asset_Table_columns.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Complements/Alta_Complements_Asset_Table_items.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Complements/Alta_Complements_Asset_Table_columns.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Addings/Alta_Addings_Asset_Table_items.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Addings/Alta_Addings_Asset_Table_columns.fragment.xml"
+        },
+        {
+            "name": "view/fragments/ValueHelp.fragment.xml"
+        },
+        {
+            "name": "localService/ZFI_GW_API_AF_SRV/metadata.xml"
+        },
+        {
+            "name": "localService/API_WFASSETS/metadata.xml"
+        },
+        {
+            "name": "view/Alta_Assets.view.xml"
+        },
+        {
+            "name": "localService/metadata.xml"
+        },
+        {
+            "name": "localService/altactfijo.edmx"
+        },
+        {
+            "name": "fioriHtmlRunner.html"
+        },
+        {
+            "name": "extended_runnable_file.html"
+        }
+    ]
+}

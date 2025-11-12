@@ -1,0 +1,19 @@
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+	<edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+		<Schema xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices"
+			xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="WF_ASSETS.service">
+			<EntityType Name="PrincipalType">
+				<Key>
+					<PropertyRef Name="Index"/>
+				</Key>
+					<Property Name="Index" Type="Edm.Int16" Nullable="false" sap:creatable="true" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" sap:label="Index"/>
+					<Property Name="Orden" Type="Edm.String" Nullable="false" MaxLength="12" sap:creatable="true" sap:updatable="true" sap:sortable="true"
+					sap:filterable="true" sap:label="Orden"/>
+			</EntityType> 
+			<EntityContainer Name="service" m:IsDefaultEntityContainer="true">
+				<EntitySet Name="Principal" EntityType="WF_ASSETS.service.PrincipalType"/>
+			</EntityContainer>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

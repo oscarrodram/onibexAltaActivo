@@ -1,0 +1,80 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+
+        <ColumnListItem type="Active" id="altaItems">
+
+            <cells>
+            	
+            	<core:ExtensionPoint name="Alta_Addings_Asset_Cells_At_Beginning"/>
+
+                <Input value="{path: 'Alta>Orden', type: 'sap.ui.model.odata.type.String', constraints:{ maxLength: 12, nullable:false }}" maxLength="12"
+                		valueLiveUpdate="true" change=".onUpdateField"  name="Orden" id="Orden"/>
+
+                 <Input value="{path: 'Alta>AFEC', type: 'sap.ui.model.odata.type.String', constraints:{ maxLength: 12, nullable:false }}" 
+                		valueHelpRequest=".onValueHelpRequested" showValueHelp="true" maxLength="12" maxSuggestionWidth="30%" showSuggestion="true"
+                		suggestionItems="{path: '/', model: 'AFECFilteredCatalog', templateShareable: false, length: 9000}" 
+                		 valueLiveUpdate="true" change=".AddAssTabJS.onUpdateField" name="AFEC" id="AFEC" suggestionItemSelected=".AddAssTabJS.onUpdateField">
+                	 <suggestionItems>
+                		<core:ListItem key="{AFECFilteredCatalog>Anln1}" text="{AFECFilteredCatalog>Anln1}" additionalText="{AFECFilteredCatalog>Bukrs}" id="AFECItems" />
+                	 </suggestionItems>
+                	 
+				</Input>	
+
+                <Input value="{path: 'Alta>AFCuenta', type: 'sap.ui.model.odata.type.String', constraints:{ maxLength: 12, nullable:false }}"
+                		enableTableAutoPopinMode="true" showSuggestion="false" showValueHelp="false" change=".AddAssTabJS.onUpdateField"
+                		suggestionItems="{path: '/', model: 'AFCuentaFilteredCatalog', templateShareable: false}"
+                		valueHelpRequest=".onValueHelpRequested" maxSuggestionWidth="30%" valueLiveUpdate="true" name="AFCuenta" id="AFCuenta" >
+                	 <suggestionItems>
+                		<core:ListItem key="{AFCuentaFilteredCatalog>IAsset}" text="{AFCuentaFilteredCatalog>IAsset}" additionalText="{AFCuentaFilteredCatalog>Aibn1}" id="AFCuentaItems" />
+                	 </suggestionItems>
+				</Input>
+                
+                <ComboBox selectedKey="{path: 'Alta>Division', type: 'sap.ui.model.odata.type.String' , constraints:{ maxLength:4, nullable:false }}" 
+                			items="{path: '/', model: 'DivisionFilteredCatalog', templateShareable: false}" maxWidth="90px" editable="false" 
+                			filterSecondaryValues="true" required="true" showSecondaryValues="true" change=".onUpdateField" name="Division" id="Division">
+                	<items>
+                		<core:ListItem key="{DivisionFilteredCatalog>DivisionCode}" text="{DivisionFilteredCatalog>DivisionCode}" additionalText="{DivisionFilteredCatalog>Description}" id="DivisionItems" />
+                	</items>
+                </ComboBox>	
+                		 
+                <Text text="{path: 'Alta>CeCo', type: 'sap.ui.model.odata.type.String', constraints: {maxLength: 10, nullable: false}}" wrapping="true" maxLines="2" id="CeCo"/>
+                
+                <StepInput value="{Alta>Cantidad}" change=".onUpdateField" min="0.0" textAlign="Center" required="true" name="Cantidad" id="Cantidad"/>
+                
+                <Text text="{path: 'Alta>ClasAF', type: 'sap.ui.model.odata.type.String', constraints: {maxLength: 8, nullable: false} }" wrapping="true" maxLines="2" id="ClasAF" />
+                
+                <Text text="{path: 'Alta>NomAF', type: 'sap.ui.model.odata.type.String', constraints: {maxLength: 50, nullable: false}}" wrapping="true" maxLines="3" id="NomAF" />
+                
+                <!--Input value="{path: 'Alta>Imp'}" type="Number" change=".onUpdateField" valueLiveUpdate="true" name="Imp" id="Imp" /-->
+                <Input value="{path: 'Alta>Imp', type:'sap.ui.model.type.Decimal', formatter:'numberFormatDisplay', constraints : {minLength: 1,maxLength: 15,precision: 8,scale: 2}}"
+                change=".onUpdateField" valueLiveUpdate="true" name="Imp" id="Imp" />
+                
+                <Text text="{path: 'Alta>NumSer', type: 'sap.ui.model.odata.type.String', constraints: {maxLength: 18, nullable: false}}" wrapping="true" maxLines="2" id="NumSer" />
+                
+                <Text text="{path: 'Alta>Modelo', type: 'sap.ui.model.odata.type.String', constraints: {maxLength: 25, nullable: false}}" wrapping="true" maxLines="2" id="Modelo" />
+                
+                <Input selectedKey="{path: 'Alta>Proveedor', type: 'sap.ui.model.odata.type.String', constraints: {maxLength: 10, nullable: false}}" 
+                		suggestionItems="{path: '/', model: 'VendorsFilteredCatalog', templateShareable: false, length: 9000}" editable="false" id="Proveedor" >
+                	<suggestionItems> 
+						<core:ListItem key="{VendorsFilteredCatalog>Lifnr}" text="{VendorsFilteredCatalog>Name1}" additionalText="{VendorsFilteredCatalog>Lifnr}" id="ProveedorItems"/>	
+					</suggestionItems>
+                </Input>
+                
+				<!--<ComboBox selectedKey="{Alta>Pais}" items="{path: '/APICountrySet', model: 'SAPCatalogs', length: 9000, templateShareable: false}" editable="false"
+                			filterSecondaryValues="true" required="true" showSecondaryValues="true" change=".onUpdateField" name="Pais" id="Pais" >
+                	<items>
+                		<core:ListItem key="{SAPCatalogs>Land1}" text="{SAPCatalogs>Landx}" additionalText="{SAPCatalogs>Land1}" id="PaisItems" />
+                	</items>
+                </ComboBox>-->
+                
+                <Text text="{Alta>Pais}" wrapping="true" maxLines="2" id="Pais" />
+                
+                <Text text="{Alta>Mensaje}" wrapping="true" maxLines="5" visible="{View>/msgColumnVisible}" id="Mensaje" />
+                
+                <core:ExtensionPoint name="Alta_Addings_Asset_Cells_At_End"/>
+                
+             </cells>
+
+        </ColumnListItem>
+
+
+</core:FragmentDefinition>

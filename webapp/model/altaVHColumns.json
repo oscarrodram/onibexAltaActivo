@@ -1,0 +1,127 @@
+{
+	"AFEC": { "title": "AFECCOlHead",
+				"key": "Anln1",
+				"descriptionKey": "Anln1",
+				"cols": [{
+							"label": "{i18n>SociedadLabel}",
+							"template": "Bukrs",
+							"width": "80px"
+						},{
+							"label": "{i18n>AFCuentaColHead}",
+							"template": "Anln1",
+							"width": "auto"
+						},{
+							"label": "{i18n>ClasAFColHead}",
+							"template": "Anlkl",
+							"width": "auto"
+						},{
+							"label": "{i18n>ClasAFColHead}",
+							"template": "Anlkl",
+							"width": "auto"
+						},{
+							"label": "Disponible",
+							"template": "Available",
+							"width": "auto",
+							"oType": "sap.ui.model.type.Float"
+						}] },
+	"AFCuenta": { "title": "AFCuentaColHead",
+				"key": "IAsset",
+				"descriptionKey": "IAsset",
+				"cols": [{
+							"label": "{i18n>SociedadLabel}",
+							"template": "SocietyCode",
+							"width": "80px"
+						},{
+							"label": "{i18n>AFECCOlHead}",
+							"template": "Aibn1",
+							"width": "auto"
+						},{
+							"label": "{i18n>AFCuentaColHead}",
+							"template": "IAsset",
+							"width": "auto"
+						},{
+							"label": "{i18n>SubnumeroColHead}",
+							"template": "Subnum",
+							"width": "auto"
+						},{
+							"label": "{i18n>DivisionColHead}",
+							"template": "Division",
+							"width": "auto"
+						},{
+							"label": "{i18n>CeCoHeadVH}",
+							"template": "CenCos",
+							"width": "auto"
+						},{
+							"label": "{i18n>ClasAFColHead}",
+							"template": "ClaseAF",
+							"width": "auto"
+						},{
+							"label": "{i18n>NomAFColHead}",
+							"template": "NombreAF",
+							"width": "auto"
+						},{
+							"label": "{i18n>ModeloColHead}",
+							"template": "Modelo",
+							"width": "auto"
+						}] },
+	"CeCo": { "title": "CeCoHeadVH",
+				"key": "Kostl",
+				"descriptionKey": "Abtei",
+				"cols": [{
+							"label": "{i18n>SociedadLabel}",
+							"template": "Bukrs",
+							"width": "80px"
+						},{
+							"label": "{i18n>DivisionColHead}",
+							"template": "Gsber",
+							"width": "80px"
+						},{
+							"label": "{i18n>CeCoHeadVH}",
+							"template": "Kostl",
+							"width": "120px"
+						},{
+							"label": "Descripción",
+							"template": "Abtei",
+							"width": "8rem"
+						},{
+							"label": "Moneda",
+							"template": "Waers",
+							"width": "5rem"
+						}] },
+	"ClasAF": { "title": "ClasAFColHead",
+				"key": "Anlkl",
+				"descriptionKey": "Txk50",
+				"cols": [{
+							"label": "{i18n>SociedadLabel}",
+							"template": "IBukrs",
+							"width": "80px"
+						},{
+							"label": "{i18n>ClasAFColHead}",
+							"template": "Anlkl",
+							"width": "auto"
+						},{
+							"label": "{i18n>ClasAFDescColHead}",
+							"template": "Txk50",
+							"width": "auto"
+						}] },
+	"Proveedor": { "title": "ProveedorColHead",
+					"key": "Lifnr",
+					"descriptionKey": "Name1",
+					"cols": [{
+							"label": "{i18n>SociedadLabel}",
+							"template": "CompCode",
+							"width": "80px"
+							},{
+							"label": "ID",
+							"template": "Lifnr",
+							"width": "80px"
+							},{
+							"label": "{i18n>ProveedorColHead}",
+							"template": "Name1",
+							"width": "auto"
+							},{
+							"label": "{i18n>PaisColHead}",
+							"template": "Land1",
+							"width": "60px"
+							}] }
+}

@@ -1,0 +1,1 @@
+function initModel(){var a="/GWaaS/odata/SAP/ZFI_GW_API_AF_SRV;v&#x3D;1/";var e=new sap.ui.model.odata.ODataModel(a,true);sap.ui.getCore().setModel(e)}

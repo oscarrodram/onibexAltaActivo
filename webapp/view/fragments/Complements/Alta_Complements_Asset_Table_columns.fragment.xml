@@ -1,0 +1,106 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<!--<Table noDataText="{i18n>noDataAltaTable}" id="altaTable" alternateRowColors="true">-->
+	<!--	<columns>-->
+			<core:ExtensionPoint name="Alta_Complements_Asset_Columns_At_Beginning"/>
+	
+			<Column id="orderCol">
+				<header>
+					<Label id="orderColLab" required="true" wrapping="true" text="{i18n>orderColHead}"/>
+				</header>
+			</Column>
+			
+			<Column id="AFECCol">
+				<header>
+					<Label text="{i18n>AFECCOlHead}" required="true" wrapping="true" id="AFECColLab"/>
+				</header>
+			</Column>
+			
+			<Column id="AFCuentaCol">
+				<header>
+					<Label text="{i18n>AFColHead}" required="true" wrapping="true" id="AFCuentaColLab"/>
+				</header>
+			</Column>
+			
+			<Column id="DivisionCol">
+				<header>
+					<Label text="{i18n>DivisionColHead}" wrapping="true" id="DivisionColLab"/>
+				</header>
+			</Column>
+			
+			<Column id="CeCoCol">
+				<header>
+					<Label text="{i18n>CeCoColHead}" wrapping="true" id="CeCoColLab"/>
+				</header>
+			</Column>
+			
+			<Column width="120px" id="CantidadCol">
+				<header>
+					<Label text="{i18n>CantidadColHead}" required="true" wrapping="true" id="CantidadColLab"/>
+				</header>
+				<footer>
+					<Label text="{parts: ['i18n>CantidadColFoot', 'Alta>/sumCantidad'], formatter: 'jQuery.sap.formatMessage'}" wrapping="true" id="CantidadColFootLab"/>
+				</footer>
+			</Column>
+			
+			<Column id="ClasAFCol">
+				<header>
+					<Label text="{i18n>ClasAFColHead}" required="true" wrapping="true" id="ClasAFColLab"/>
+				</header>
+			</Column>
+			
+			<Column id="NomAFCol" demandPopin="true" importance="Low" >
+				<header>
+					<Label text="{i18n>NomAFColHead}" required="true" wrapping="true" id="NomAFColLab"/>
+				</header>
+			</Column>
+			
+			<!--<Column demandPopin="true" importance="Low" popinDisplay="Inline" id="DescDetAFCol">-->
+			<!--	<header>-->
+			<!--		<Label text="{i18n>DescDetAFColHead}" required="true" wrapping="true" id="DescDetAFColLab"/>-->
+			<!--	</header>-->
+			<!--</Column>-->
+			
+			<Column id="ImpCol">
+				<header>
+					<Label text="{i18n>ImpColHead}" required="true" wrapping="true" id="ImpColLab"/>
+				</header>
+				<footer>
+					<Label text="{parts:['i18n>ImpColFoot','Alta>/sumImp'], formatter: 'jQuery.sap.formatMessage'}" wrapping="true" id="ImpColFootLab"/>
+				</footer>
+			</Column>
+			
+			<Column importance="Low" id="NumSerCol">
+				<header>
+					<Label text="{i18n>NumSerColHead}" wrapping="true" id="NumSerColLab"/>
+				</header>
+			</Column>
+			
+			<Column importance="Low" id="ModeloCol">
+				<header>
+					<Label text="{i18n>ModeloColHead}"  wrapping="true" id="ModeloColLab"/>
+				</header>
+			</Column>
+			
+			<Column id="ProveedorCol">
+				<header>
+					<Label text="{i18n>ProveedorColHead}" required="true" wrapping="true" id="ProveedorColLab"/>
+				</header>
+			</Column>
+			
+			<Column demandPopin="true" minScreenWidth="XXLarge" id="PaisCol">
+				<header>
+					<Label text="{i18n>PaisColHead}" wrapping="true" id="PaisColLab"/>
+				</header>
+			</Column>
+			
+			<Column id="MensajeCol" demandPopin="true" minScreenWidth="XXLarge" visible="{View>/msgColumnVisible}">
+				<header>
+					<Label text="{i18n>MensajeColHead}" wrapping="true" id="MensajeColLab" />
+				</header>
+			</Column>
+			
+			<core:ExtensionPoint name="Alta_Complements_Asset_Columns_At_End"/>
+		
+	<!--	</columns>-->
+	<!--</Table>-->
+</core:FragmentDefinition>

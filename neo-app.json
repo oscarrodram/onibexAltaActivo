@@ -1,0 +1,62 @@
+{
+	"routes": [{
+		"path": "/resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/resources",
+			"version": "1.96.10"
+		},
+		"description": "SAPUI5 Resources"
+	}, {
+		"path": "/test-resources",
+		"target": {
+			"type": "service",
+			"name": "sapui5",
+			"entryPath": "/test-resources",
+			"version": "1.96.10"
+		},
+		"description": "SAPUI5 Test Resources"
+	}, {
+		"path": "/services/userapi",
+		"target": {
+			"type": "service",
+			"name": "userapi"
+		}
+	}, {
+		"path": "/bpmworkflowruntime",
+		"target": {
+			"type": "destination",
+			"name": "bpmworkflowruntime"
+		},
+		"description": "bpmworkflowruntime"
+	}, {
+		"path": "/dataqas/services/wfassets.xsodata",
+		"target": {
+			"type": "destination",
+			"name": "API_DATAQAS"
+		},
+		"description": "API_WFASSETS"
+	}, {
+		"path": "/dataqas/services/service.xsodata",
+		"target": {
+			"type": "destination",
+			"name": "API_DATAQAS_2"
+		},
+		"description": "API_WF_CLIENTES"
+	}, {
+		"path": "/odata/SAP/ZSD_GW_API_CATALOGO_SRV;v=1/",
+		"target": {
+			"type": "destination",
+			"name": "apicatalogo"
+		},
+		"description": "apicatalogo"
+	}, {
+		"path": "/GWaaS",
+		"target": {
+			"type": "destination",
+			"name": "GWaaS"
+		},
+		"description": "GWaaS"
+	}]
+}

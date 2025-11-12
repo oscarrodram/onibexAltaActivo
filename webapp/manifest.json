@@ -1,0 +1,262 @@
+{
+    "_version": "1.12.0",
+    "sap.app": {
+        "_version": "1.3.0",
+        "id": "crown.altactivofijo",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.16"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "servicecatalog.connectivityComponentForManifest",
+            "version": "0.0.0",
+            "toolsId": "5687cfac-2143-482c-af08-a546353b42f6"
+        },
+        "dataSources": {
+            "API_WFASSETS": {
+                "uri": "/dataqas/services/wfassets.xsodata",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/API_WFASSETS/metadata.xml"
+                }
+            },
+            "apicatalogo": {
+                "uri": "/odata/SAP/ZSD_GW_API_CATALOGO_SRV;v=1/",
+                "type": "OData",
+                "settings": {
+                    "localUri": "model/metadata.xml"
+                }
+            },
+            "ZFI_GW_API_CATALOGO_AF_SRV": {
+                "uri": "/GWaaS/odata/SAP/ZFI_GW_API_CATALOGO_AF_SRV;v=1/",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "ZFI_GW_API_AF_SRV": {
+                "uri": "/GWaaS/odata/SAP/ZFI_GW_API_AF_SRV;v=1/",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/ZFI_GW_API_AF_SRV/metadata.xml"
+                }
+            }
+        },
+        "crossNavigation": {
+            "inbounds": {
+                "intent1": {
+                    "signature": {
+                        "parameters": {
+                            "TypeRequest": {}
+                        },
+                        "additionalParameters": "allowed"
+                    },
+                    "semanticObject": "Assets",
+                    "action": "alta",
+                    "title": "Activos",
+                    "subTitle": "Alta",
+                    "icon": "sap-icon://customer-financial-fact-sheet",
+                    "indicatorDataSource": {
+                        "dataSource": "",
+                        "path": "",
+                        "refresh": 60
+                    }
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "_version": "1.3.0",
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        },
+        "supportedThemes": [],
+        "fullWidth": true,
+        "icons": {}
+    },
+    "sap.ui5": {
+        "_version": "1.2.0",
+        "flexEnabled": true,
+        "rootView": {
+            "viewName": "crown.altactivofijo.view.Alta_Assets",
+            "type": "XML",
+            "async": true,
+            "id": "Alta_Assets"
+        },
+        "dependencies": {
+            "minUI5Version": "1.84.21",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "crown.altactivofijo.i18n.i18n"
+                }
+            },
+            "Alta": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {
+                    "defaultBindingMode": "OneWay"
+                },
+                "preload": true,
+                "uri": "model/altactfijo.json"
+            },
+            "AssetsCatalogs": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "OneWay",
+                    "defaultCountMode": "Request",
+                    "useBatch": false
+                },
+                "dataSource": "API_WFASSETS",
+                "preload": true
+            },
+            "User": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "uri": "/services/userapi/currentUser",
+                "preload": true
+            },
+            "Subjects": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "uri": "/dataqas/services/wfassets.xsodata/SubjectTextSet/",
+                "preload": true
+            },
+            "SAPCatalogs": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "OneWay",
+                    "defaultCountMode": "Request",
+                    "useBatch": false
+                },
+                "dataSource": "apicatalogo",
+                "preload": true
+            },
+            "DivisionFilteredCatalog": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "View": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {
+                    "defaultBindingMode": "OneWay"
+                },
+                "uri": "model/altaViewProperties.json",
+                "preload": true
+            },
+            "SAPAFCatalogs": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "OneWay",
+                    "defaultCountMode": "None",
+                    "useBatch": false
+                },
+                "dataSource": "ZFI_GW_API_CATALOGO_AF_SRV",
+                "preload": true
+            },
+            "VendorsFilteredCatalog": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "Accountable": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "AdminChief": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "PlantManager": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "Comptroller": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "OSAssets": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "WF_BTP": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "VHColumns": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "uri": "model/altaVHColumns.json",
+                "preload": true
+            },
+            "API_AF": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "OneWay",
+                    "defaultCountMode": "Request",
+                    "useBatch": false
+                },
+                "dataSource": "ZFI_GW_API_AF_SRV",
+                "preload": true
+            },
+            "AFECFilteredCatalog": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "AFCuentaFilteredCatalog": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "ClasAFFilteredCatalog": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            }
+        },
+        "routing": {
+            "config": {
+                "viewPath": "crown.Alta_Assets.view"
+            }
+        },
+        "resources": {
+            "js": [
+                {
+                    "uri": "libs/xlsx.full.min.js"
+                }
+            ]
+        }
+    },
+    "sap.platform.hcp": {
+        "uri": "webapp",
+        "_version": "1.1.0"
+    }
+}

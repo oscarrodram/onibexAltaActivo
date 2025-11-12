@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+	xmlns="sap.ui.comp"
+	xmlns:m="sap.m"
+	xmlns:core="sap.ui.core">
+	<valuehelpdialog.ValueHelpDialog
+		id="ValueHelp"
+		ok=".onValueHelpOkPress"
+		cancel=".onValueHelpCancelPress"
+		afterClose=".onValueHelpAfterClose"
+		supportMultiselect="false"
+	>
+		<filterBar>
+			<filterbar.FilterBar search=".onValueHelpSearch" filterBarExpanded="false" advancedMode="true" isRunningInValueHelpDialog="true" />
+		</filterBar>
+		
+		<customData>
+			<core:CustomData key="InputID" id="vhCustomData"/>
+		</customData>
+	</valuehelpdialog.ValueHelpDialog>
+</core:FragmentDefinition>
+<!--afterClose=".onValueHelpAfterClose"  -->
